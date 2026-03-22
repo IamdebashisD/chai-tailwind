@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai Tailwind</title>
+</head>
+
+<body>
+    <h1 id="h1" class="color border1pxBlack margin40 bgBlack colorWhite">Chai Tailwind- ny custom styling engine</h1>
+</body>
+<script>
+    const h1 = document.getElementById("h1")
+    
+    const propertyObject = {
+        // backgroundColor color
+        bgBrown:        { property: "backgroundColor", value: "brown"      },
+        bgWhite:        { property: "backgroundColor", value: "white"      },
+
+        bgBlue:         { property: "backgroundColor", value: "blue"       },
+        bgBlack:        { property: "backgroundColor", value: "black"      },
+        bgAquamarine:   { property: "backgroundColor", value: "aquamarine" },
+        bgCadetblue:    { property: "backgroundColor", value: "cadetblue"  },
+        bgCoral:        { property: "backgroundColor", value: "coral"      },
+        bgGreen:        { property: "backgroundColor", value: "green"      },
+        bgYellow:       { property: "backgroundColor", value: "yellow"     },
+        bgAqua:         { property: "backgroundColor", value: "aqua"       },
+        bgDarkblue:     { property: "backgroundColor", value: "darkblue"   },
+        
+        // text color
+        colorWhite:     { property: "color", value: "white"     },
+        colorBlack:     { property: "color", value: "black"     },
+        colorChocolate: { property: "color", value: "chocolate" },
+        colorDeepPink:  { property: "color", value: "deeppink"  },
+
+        // font size
+        fontSizeLarge:  { property: "fontSize",  value: "large"  },
+        fontSizeLarger: { property: "fontSize",  value: "larger" },
+        fontWeight700:  { property: "fontWeight", value: 700     },
+
+        // margin
+        margin10:       { property: "margin", value: "10px" },
+        margin20:       { property: "margin", value: "20px" },
+        margin30:       { property: "margin", value: "30px" },
+        margin40:       { property: "margin", value: "40px" },
+
+        // border
+        border1pxBlack: { property: "border", value: "1px solid black" },
+        border1pxWhite: { property: "border", value: "1px solid white" },
+
+        // text indentation
+        textIndent45:   { property: "textIndent", value: "45%" },
+    }
+
+    const classes = h1.className.split(" ")
+
+    classes.forEach(cls => {
+        const style = propertyObject[cls]
+
+        if (style){
+            h1.style[style.property] = style.value
+        }
+    })
+</script>
+
+</html>
